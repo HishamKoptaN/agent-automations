@@ -1,0 +1,25 @@
+# مستودعات المراقبة — سطر واحد لكل مستودع (owner/repo)
+# أضف مستودعاً جديداً هنا عند إنشائه؛ عمل المجمّع يتخطى التعليقات والأسطر الفارغة.
+HishamKoptaN/green_file_api
+HishamKoptaN/green_souq_api
+HishamKoptaN/holding
+HishamKoptaN/muein_api
+HishamKoptaN/odhia_api
+HishamKoptaN/abuoumar
+HishamKoptaN/ai_agent_server
+HishamKoptaN/flutter-devops-core
+HishamKoptaN/dajen_market_workspace
+HishamKoptaN/error_handler
+HishamKoptaN/form_inputs
+HishamKoptaN/green_file_flutter
+HishamKoptaN/muein_dash
+HishamKoptaN/muein_docs
+HishamKoptaN/muein_orders
+HishamKoptaN/odhia_dash
+HishamKoptaN/greensoouq_dash
+HishamKoptaN/green-souq
+HishamKoptaN/elzefir
+HishamKoptaN/elzefir_api
+HishamKoptaN/elzefir_dash
+HishamKoptaN/elnada
+HishamKoptaN/rules

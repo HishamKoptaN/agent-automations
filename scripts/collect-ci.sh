@@ -4,8 +4,14 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RESET=0
+[ "${1:-}" = "--reset" ] && { RESET=1; shift; }
 MANIFEST="${1:-$ROOT/scripts/repos.txt}"
-LIMIT="${LIMIT:-5}"
+LIMIT="${LIMIT:-10}"
+STATE="$ROOT/.state/emitted-runs.txt"
+mkdir -p "$(dirname "$STATE")"
+[ "$RESET" -eq 1 ] && : > "$STATE"
+[ -f "$STATE" ] || : > "$STATE"
 
 command -v gh >/dev/null || { echo "gh CLI مطلوب" >&2; exit 1; }
 command -v jq >/dev/null || { echo "jq مطلوب" >&2; exit 1; }
@@ -23,6 +29,7 @@ while IFS= read -r repo || [ -n "$repo" ]; do
 
   while IFS= read -r run; do
     id="$(echo "$run" | jq -r '.databaseId')"
+    grep -Fxq "$id" "$STATE" && continue
     wf="$(echo "$run" | jq -r '.workflowName')"
     concl="$(echo "$run" | jq -r '.conclusion // "unknown"')"
     branch="$(echo "$run" | jq -r '.headBranch // "unknown"')"
@@ -33,7 +40,7 @@ while IFS= read -r repo || [ -n "$repo" ]; do
       | tail -n 15 | cut -c1-200 | head -c 1200)" || true
     [ -z "$log" ] && log="(لا توجد أسطر خطأ في السجل — راجع الرابط)"
 
-    if echo "$log" | grep -Eqi 'secret|credential|permission|denied|deploy|hosting|network|rate limit|401|403'; then
+    if echo "$wf $log" | grep -Eqi 'deploy|distribut|hosting|release|publish|shorebird|google play|secret|credential|permission|denied|network|rate limit|401|403'; then
       cls="external"
     else
       cls="code_fixable"
@@ -49,6 +56,7 @@ while IFS= read -r repo || [ -n "$repo" ]; do
         failed_steps:[{name:"unknown", error_excerpt:$excerpt}],
         classification:$cls, status:"open"}')"
     out="$(jq -c --argjson e "$event" '. + [$e]' <<<"$out")"
+    echo "$id" >> "$STATE"
   done < <(echo "$runs" | jq -c '.[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out" or .conclusion == "startup_failure" or .conclusion == "action_required")')
 done < "$MANIFEST"
 

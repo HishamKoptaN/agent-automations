@@ -34,17 +34,20 @@ while IFS= read -r repo || [ -n "$repo" ]; do
     concl="$(echo "$run" | jq -r '.conclusion // "unknown"')"
     branch="$(echo "$run" | jq -r '.headBranch // "unknown"')"
     url="$(echo "$run" | jq -r '.url')"
+    protected=0
+    case "$branch" in dev|prod|main|master|production|staging) protected=1 ;; esac
 
     log="$(gh run view "$id" -R "$repo" --log-failed 2>/dev/null \
       | grep -Ei 'error|failed|fatal|exception|denied' \
       | tail -n 15 | cut -c1-200 | head -c 1200)" || true
     [ -z "$log" ] && log="(لا توجد أسطر خطأ في السجل — راجع الرابط)"
 
-    if echo "$wf $log" | grep -Eqi 'deploy|distribut|hosting|release|publish|shorebird|google play|secret|credential|permission|denied|network|rate limit|401|403'; then
+    if [ "$protected" -eq 1 ] || echo "$wf $log" | grep -Eqi 'deploy|distribut|hosting|release|publish|shorebird|google play|secret|credential|permission|denied|network|rate limit|401|403'; then
       cls="external"
     else
       cls="code_fixable"
     fi
+    [ "$protected" -eq 1 ] && log="[فرع محمي: $branch — لا إصلاح تلقائي] $log"
 
     event="$(jq -n \
       --arg schema "1.0" --arg detected "$detected" \

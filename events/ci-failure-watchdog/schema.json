@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI failure event (agent-agnostic)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["schema_version", "detected_at", "repo", "run_id", "workflow", "conclusion", "branch", "url", "classification", "status", "failed_steps"],
+    "properties": {
+      "schema_version": { "type": "string", "const": "1.0" },
+      "detected_at": { "type": "string", "format": "date-time" },
+      "owner": { "type": "string" },
+      "repo": { "type": "string" },
+      "run_id": { "type": "integer" },
+      "workflow": { "type": "string" },
+      "conclusion": { "type": "string", "enum": ["failure", "cancelled", "timed_out", "startup_failure", "action_required"] },
+      "branch": { "type": "string" },
+      "url": { "type": "string", "format": "uri" },
+      "classification": { "type": "string", "enum": ["code_fixable", "external"] },
+      "status": { "type": "string", "enum": ["open", "fix_attempted", "fixed", "needs_manual"] },
+      "failed_steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "error_excerpt"],
+          "properties": {
+            "name": { "type": "string" },
+            "error_excerpt": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

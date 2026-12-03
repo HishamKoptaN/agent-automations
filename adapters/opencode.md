@@ -11,7 +11,7 @@ tools.automation.create({
   trigger: { type: "every", every: "5 hours", tz: "Africa/Cairo" },
   action: {
     type: "prompt",
-    prompt: "أنت وكيل أتمتة. اقرأ /home/code/coding/agent-automations/AGENTS.md ثم events/ci-failure-watchdog/event.md، وشغّل scripts/collect-ci.sh، ونفّذ عقد المستهلك: صنّف الأحداث، وأصلح الفشل الكودي الآمن فوراً في worktree منفصل وفرع fix/ مع تحقق وcommit ذري، وأبلغ بالنتائج. لا فروع محمية، لا prod، لا force-push، لا PR، لا تعديل أسرار أو workflows بلا سبب."
+    prompt: "أنت وكيل أتمتة. اقرأ /home/code/coding/agent-automations/AGENTS.md ثم events/ci-failure-watchdog/event.md، وشغّل scripts/collect-ci.sh، ونفّذ عقد المستهلك: صنّف الأحداث، واعرض كل إصلاحات الفشل الكودي كاقتراحات في قائمة تفاعلية واحدة عبر أداة question مع multiple: true، وانتظر حتى يختار المستخدم بعضها أو كلها ويضغط تأكيد، ثم نفّذ المختار فقط في worktree منفصل وفرع fix/ مع تحقق وcommit ذري، وأبلغ بالنتائج. لا تنفّذ قبل الاختيار، ولا تعرض الاقتراحات كنصوص markdown. لا فروع محمية، لا prod، لا force-push، لا PR، لا تعديل أسرار أو workflows بلا سبب."
   }
 });
 ```

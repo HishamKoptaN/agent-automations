@@ -8,6 +8,7 @@ cd /home/code/coding/agent-automations
 ./scripts/collect-ci.sh > ci-events.json
 # ثم مرّر AGENTS.md + event.md + ci-events.json إلى وكيل المحرّر
 ```
+قاعدة عرض الاقتراحات مشتركة بين كل المحررات: اعرضها **دائماً** كقائمة متعددة الاختيار، واترك المستخدم يضغط لاختيار بعضها أو كلها قبل التنفيذ. المحررات التي لا تدعم الاختيار التفاعلي تعرض القائمة مرقّمة وتنتظر رد المستخدم بأرقام المختارة.
 
 ## Claude Code
 أضف في `CLAUDE.md` (أو `AGENTS.md` المدعوم): «عند تشغيل مهمة Actions، اقرأ events/ci-failure-watchdog/event.md ونفّذ عقد المستهلك». جدولة: `/loop 5h` أو cron النظام أدناه.
